@@ -2,118 +2,130 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Планировщик заездов и выездов</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
 <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
-<header class="top">
-  <div class="brand">
-    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9M4 16h16M4 16v2a1 1 0 0 0 1 1h1m14-3v2a1 1 0 0 1-1 1h-1M6 19a1.5 1.5 0 1 0 3 0M15 19a1.5 1.5 0 1 0 3 0M4 11h16"/></svg>
-    <div><b>Планировщик заездов и выездов</b><span>Распределение пассажиров по транспорту и водителям</span></div>
-  </div>
-  <div class="tools">
-    <span class="local" title="Файлы читаются в браузере и никуда не отправляются">● Работает локально</span>
-    <button class="ghost" id="theme" type="button" title="Сменить тему">Тема</button>
-  </div>
-</header>
+
+<aside id="side">
+  <div class="logo"><div class="mk">ЗВ</div><div class="tx">Заезды <span>ВЫЕЗДЫ</span></div></div>
+  <nav>
+    <div class="ng">Планирование</div>
+    <button data-v="files" class="on"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>Файлы</span><span class="nb" id="b-files"></span></button>
+    <button data-v="drv"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Водители и вахты</span><span class="nb" id="b-drv"></span></button>
+    <button data-v="set"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Параметры</span></button>
+    <button data-v="res"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="15" rx="2"/><path d="M3 11h18M8 3v8M16 3v8"/><circle cx="7.5" cy="20.5" r="1.5"/><circle cx="16.5" cy="20.5" r="1.5"/></svg><span>Результат</span><span class="nb" id="b-res"></span></button>
+  </nav>
+  <div class="side-ft">Файлы обрабатываются только на этом компьютере</div>
+</aside>
 
 <div class="app">
-<nav id="nav" aria-label="Шаги">
-  <button data-v="files" class="on"><i>1</i><span>Файлы</span><em class="bd" id="b-files"></em></button>
-  <button data-v="drv"><i>2</i><span>Водители и вахты</span><em class="bd" id="b-drv"></em></button>
-  <button data-v="set"><i>3</i><span>Параметры</span><em class="bd"></em></button>
-  <button data-v="res"><i>4</i><span>Результат</span><em class="bd" id="b-res"></em></button>
-</nav>
+  <header class="top">
+    <div class="ttl"><h1 id="ptitle">Файлы</h1><p id="psub"></p></div>
+    <div id="stats"></div>
+    <button class="b p" id="xl" type="button" hidden><svg class="i sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Скачать Excel</button>
+    <button class="b ic theme-b" id="theme" type="button"></button>
+  </header>
 
-<main>
-<!-- 1. Файлы -->
-<section class="view on" data-v="files">
-  <div class="head"><h1>Файлы</h1><p class="lead">Загрузите Travel Calendar и выгрузку VAF. Программа распределит людей по поездам, транспорту и водителям и соберёт файл «Прибытие и отправление».</p></div>
-  <div class="files">
-    <label class="drop" data-for="fc"><span class="ic">📅</span><b>Travel Calendar</b><small>Листы «Отправление» и «Прибытие»</small>
-      <input type="file" id="fc" accept=".xlsx"><span class="st" id="sc">не загружен</span></label>
-    <label class="drop" data-for="fv"><span class="ic">📋</span><b>VAF (выгрузка)</b><small>Согласованные заезды и выезды</small>
-      <input type="file" id="fv" accept=".xlsx"><span class="st" id="sv">не загружен</span></label>
-    <label class="drop" data-for="ft"><span class="ic">🚌</span><b>Справочник ТС и водителей</b><small>Прежний «Прибытие и отправление» — один раз</small>
-      <input type="file" id="ft" accept=".xlsx"><span class="st" id="st">не загружен</span></label>
-  </div>
-  <p class="note">Справочник лучше брать из файла с листом «ИНФ»: там есть модели ТС и вместимость. Из готового файла результата берутся только коды ТС, водители и диспетчер, вместимость ставится 14 — её можно поправить на шаге «Параметры → Транспорт».</p>
-  <div class="next"><button data-go="drv">Далее: водители</button></div>
-</section>
+  <main id="main">
+  <!-- 1. Файлы -->
+  <section class="view on" data-v="files" data-t="Файлы" data-s="Загрузите Travel Calendar и VAF — программа распределит людей по поездам, транспорту и водителям">
+    <div class="drops">
+      <label class="drop"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <b>Travel Calendar</b><span class="mu">Листы «Отправление» и «Прибытие»</span>
+        <input type="file" id="fc" accept=".xlsx"><span class="st" id="sc">Выберите или перетащите файл</span></label>
+      <label class="drop"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        <b>VAF (выгрузка)</b><span class="mu">Согласованные заезды и выезды</span>
+        <input type="file" id="fv" accept=".xlsx"><span class="st" id="sv">Выберите или перетащите файл</span></label>
+      <label class="drop"><svg class="i" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        <b>Справочник ТС и водителей</b><span class="mu">Прежний «Прибытие и отправление» — один раз</span>
+        <input type="file" id="ft" accept=".xlsx"><span class="st" id="st">Выберите или перетащите файл</span></label>
+    </div>
+    <p class="mu" style="margin-top:14px">Справочник лучше брать из файла с листом «ИНФ»: там есть модели ТС и вместимость. Из готового файла результата берутся только коды ТС, водители и диспетчер, вместимость ставится 14 — её можно поправить в «Параметры → Транспорт».</p>
+    <div class="mf"><button class="b p" data-go="drv" type="button">Далее: водители</button></div>
+  </section>
 
-<!-- 2. Водители -->
-<section class="view" data-v="drv">
-  <div class="head"><h1>Водители и вахты</h1><p class="lead">Водители без вахты доступны в любой день. Остальные — только в дни, когда их вахта отмечена на шаге «Параметры».</p></div>
-  <div class="two">
+  <!-- 2. Водители -->
+  <section class="view" data-v="drv" data-t="Водители и вахты" data-s="Водители без вахты доступны всегда, остальные — в дни, когда их вахта на смене">
+    <div class="cards2">
+      <div class="card">
+        <h4>Добавить по одному</h4>
+        <div class="bar">
+          <label class="fld"><span>ФИО</span><input id="dn" placeholder="Иванов Иван"></label>
+          <label class="fld sm"><span>Вахта</span><select id="dw"></select></label>
+          <button class="b" id="da" type="button">Добавить</button>
+        </div>
+        <h4 style="margin-top:8px">Добавить списком</h4>
+        <p class="mu" style="margin-bottom:10px">По одному в строке, вахта через «;» или Tab (например, «Иванов Иван; 2»)</p>
+        <textarea id="db" rows="5" style="width:100%"></textarea>
+        <div class="bar" style="margin:12px 0 0">
+          <label class="fld sm"><span>Вахта для строк без номера</span><select id="dbw"></select></label>
+          <button class="b" id="dba" type="button">Добавить списком</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="bar" style="margin-bottom:10px"><h4 style="margin:0">Список водителей</h4><span class="sp"></span><button class="b d s" id="dcl" type="button">Очистить</button></div>
+        <div class="vk" id="vk"></div>
+        <div class="tw dl"><table id="dt"></table></div>
+      </div>
+    </div>
+    <div class="mf"><button class="b p" data-go="set" type="button">Далее: параметры</button></div>
+  </section>
+
+  <!-- 3. Параметры -->
+  <section class="view" data-v="set" data-t="Параметры" data-s="Период, интервалы и график вахт — значения запоминаются в браузере">
     <div class="card">
-      <h2>Добавить по одному</h2>
-      <div class="row"><label class="grow">ФИО<input id="dn" placeholder="Иванов Иван"></label><label>Вахта<select id="dw"></select></label><button class="sec" id="da" type="button">Добавить</button></div>
-      <h2 class="mt">Добавить списком</h2>
-      <label class="f">По одному в строке, вахта через «;» или Tab (например, «Иванов Иван; 2»)<textarea id="db"></textarea></label>
-      <div class="row mt8"><label>Вахта для строк без номера<select id="dbw"></select></label><button class="sec" id="dba" type="button">Добавить списком</button></div>
-      <p class="mut" id="dmsg"></p>
+      <h4>Период</h4>
+      <div class="bar" style="margin-top:12px">
+        <label class="fld sm"><span>С даты</span><input type="date" id="from"></label>
+        <label class="fld sm"><span>По дату</span><input type="date" id="to"></label>
+        <label class="fld sm"><span>Первый день: с</span><input type="time" id="wst" value="17:00"></label>
+        <label class="fld sm"><span>Последний день: до</span><input type="time" id="wen" value="12:00"></label>
+      </div>
+      <p id="hint" class="note"></p>
     </div>
     <div class="card">
-      <div class="ch"><h2>Список водителей</h2><button class="danger" id="dcl" type="button">Очистить</button></div>
-      <div class="vk" id="vk"></div>
-      <div class="dl"><table id="dt"></table></div>
+      <h4>Интервалы</h4>
+      <div class="bar" style="margin-top:12px">
+        <label class="fld sm"><span>Выезд до поезда, мин</span><input type="number" id="off" value="115" min="0"></label>
+        <label class="fld sm"><span>Шаг между лагерями, мин</span><input type="number" id="stg" value="10" min="0"></label>
+        <label class="fld sm"><span>ТС и водитель заняты, мин</span><input type="number" id="gap" value="180" min="0"></label>
+        <label class="fld sm"><span>Рейсов водителя в день, макс.</span><input type="number" id="mx" value="2" min="1"></label>
+      </div>
     </div>
-  </div>
-  <div class="next"><button data-go="set">Далее: параметры</button></div>
-</section>
+    <div class="card">
+      <h4>Шапка файла</h4>
+      <div class="bar" style="margin-top:12px">
+        <label class="fld"><span>Диспетчер</span><input id="disp" list="displ" placeholder="ФИО диспетчера"><datalist id="displ"></datalist></label>
+        <label class="fld"><span>Лагеря (до 3, через запятую)</span><input id="camps" value="Kerege,Permanent,Turan"></label>
+      </div>
+    </div>
+    <div class="card" id="dutyc" hidden>
+      <h4>Вахты на смене</h4>
+      <p class="mu" style="margin-bottom:12px">Отметьте вахты, которые на смене в каждый день. Водители без вахты доступны всегда.</p>
+      <div id="duty" class="duty"></div>
+    </div>
+    <div class="card">
+      <details><summary>Транспорт <span class="c n" id="fcnt"></span></summary>
+        <p class="mu" style="margin:12px 0 8px">Одна строка — одно ТС: код | модель | мест</p>
+        <textarea id="fleet" rows="8" style="width:100%" placeholder="AB123 | Hyundai Universe | 40"></textarea>
+      </details>
+    </div>
+    <div class="mf"><button class="b p" id="go" type="button">Распределить</button></div>
+  </section>
 
-<!-- 3. Параметры -->
-<section class="view" data-v="set">
-  <div class="head"><h1>Параметры</h1><p class="lead">Период, интервалы и график вахт. Значения запоминаются в браузере.</p></div>
-  <div class="card">
-    <h2>Период</h2>
-    <div class="row">
-      <label>С даты<input type="date" id="from"></label>
-      <label>По дату<input type="date" id="to"></label>
-      <label>Первый день: с<input type="time" id="wst" value="17:00"></label>
-      <label>Последний день: до<input type="time" id="wen" value="12:00"></label>
-    </div>
-    <p id="hint" class="hint"></p>
-  </div>
-  <div class="card">
-    <h2>Интервалы</h2>
-    <div class="row">
-      <label>Выезд до поезда, мин<input type="number" id="off" value="115" min="0"></label>
-      <label>Шаг между лагерями, мин<input type="number" id="stg" value="10" min="0"></label>
-      <label>ТС и водитель заняты, мин<input type="number" id="gap" value="180" min="0"></label>
-      <label>Рейсов водителя в день, макс.<input type="number" id="mx" value="2" min="1"></label>
-    </div>
-  </div>
-  <div class="card">
-    <h2>Шапка файла</h2>
-    <div class="row">
-      <label class="grow">Диспетчер<input id="disp" list="displ" placeholder="ФИО диспетчера"><datalist id="displ"></datalist></label>
-      <label class="grow">Лагеря (до 3, через запятую)<input id="camps" value="Kerege,Permanent,Turan"></label>
-    </div>
-  </div>
-  <div class="card" id="dutyc" hidden>
-    <h2>Вахты на смене</h2>
-    <div id="duty" class="duty"></div>
-  </div>
-  <div class="card">
-    <details><summary>Транспорт <span class="mut" id="fcnt"></span></summary>
-      <label class="f mt8">Одна строка — одно ТС: код | модель | мест<textarea id="fleet" placeholder="AB123 | Hyundai Universe | 40"></textarea></label>
-    </details>
-  </div>
-  <div class="next"><span id="msg" class="msg"></span><button id="go" type="button">Распределить</button></div>
-</section>
-
-<!-- 4. Результат -->
-<section class="view" data-v="res">
-  <div class="head row between"><h1>Результат</h1><button id="xl" type="button" hidden>⬇ Скачать Excel</button></div>
-  <div class="stats" id="stats"></div>
-  <div id="res"><p class="empty">Задайте параметры и нажмите «Распределить».</p></div>
-</section>
-</main>
+  <!-- 4. Результат -->
+  <section class="view" data-v="res" data-t="Результат" data-s="Проверьте ТС, водителей и время выезда, затем скачайте Excel">
+    <div id="res"><div class="empty">Задайте параметры и нажмите «Распределить».</div></div>
+  </section>
+  </main>
 </div>
-<footer class="foot">Планировщик заездов и выездов · файлы обрабатываются только на этом компьютере</footer>
 
+<div id="toast"></div>
 <script src="vendor/xlsx.full.min.js"></script>
 <script src="vendor/exceljs.min.js"></script>
 <script src="src/app.js"></script>

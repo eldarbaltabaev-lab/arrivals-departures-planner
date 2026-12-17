@@ -1,115 +1,373 @@
-:root{
-  --bg:#f4f6f9;--card:#fff;--ink:#1a2433;--mut:#5f6b7a;--line:#dde3ea;--line2:#eef1f5;
-  --ac:#1f4e79;--ac2:#2c6aa0;--acs:#e8f0f8;--ok:#1e7a46;--oks:#e5f4ea;--warn:#9a5b00;--bad:#b3261e;--bads:#fbeaea;
-  --top:#16324f;--nav:#fff;--shadow:0 1px 2px rgba(16,32,56,.06),0 2px 8px rgba(16,32,56,.05);
-  color-scheme:light
+/* Оформление взято из проекта ADR Turan (styles.css) без изменений: шрифт Inter, цвета EUSS,
+   углы 2 px, тёмное боковое меню, тёмная тема. Ниже — блок «Планировщик» с элементами только этой программы. */
+:root {
+  --bg: #f4f6f9;
+  --sf: #ffffff;
+  --cd: #ffffff;
+  --bd: #e3e7ee;
+  --bd2: #d0d6e0;
+  --tx: #1b2330;
+  --tx2: #3d4757;
+  --mu: #6b7687;
+
+  --ac: #014a84;
+  --ac-h: #013a69;
+  --ac-s: #e6eef7;
+  --ac-b: #b4cbe3;
+
+  --gr: #1f9d61;
+  --gr-s: #e8f6ef;
+  --yl: #c98208;
+  --yl-s: #fdf4e3;
+  --rd: #d64545;
+  --rd-s: #fcecec;
+  --vi: #7048c8;
+  --vi-s: #f1ecfb;
+  --star: #f2b01e;
+
+  --r: 2px;
+  --r-sm: 2px;
+  --sh1: 0 1px 1px rgba(16, 24, 40, .04);
+  --sh2: 0 2px 6px rgba(16, 24, 40, .07);
+  --sh3: 0 20px 40px rgba(16, 24, 40, .18);
+  --side: 236px;
+  --ac2: #0794c7;      /* голубой из логотипа — акцент в тёмном меню */
+  --nv: #0b2545;       /* тёмно-синий фон меню */
 }
-:root[data-theme="dark"]{
-  --bg:#11161d;--card:#18202a;--ink:#e3e9f0;--mut:#93a0b0;--line:#2a3542;--line2:#212b36;
-  --ac:#6fa8dc;--ac2:#8bbbe6;--acs:#1d2d3f;--ok:#5cc28a;--oks:#173226;--warn:#e0a24c;--bad:#ef7b72;--bads:#3a1d1d;
-  --top:#0c1a2a;--nav:#141b24;--shadow:none;color-scheme:dark
+
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html { -webkit-text-size-adjust: 100% }
+body {
+  background: var(--bg); color: var(--tx);
+  font: 400 14px/1.5 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-variant-numeric:tabular-nums}
+b, strong { font-weight: 500 }
+svg.i { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle }
+svg.i.sm { width: 15px; height: 15px }
 
-/* Шапка */
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--top);color:#fff;padding:12px 28px;position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:12px}.brand b{display:block;font-size:17px;letter-spacing:.2px}.brand span{font-size:12.5px;color:#b8c7d8}
-.logo{width:34px;height:34px;padding:6px;border-radius:8px;background:rgba(255,255,255,.12);fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.tools{display:flex;align-items:center;gap:14px}.local{font-size:12.5px;color:#9fd8b5}
-.top .ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);padding:5px 12px;font-weight:500}
-.top .ghost:hover{background:rgba(255,255,255,.18)}
-
-/* Каркас */
-.app{display:grid;grid-template-columns:240px 1fr;max-width:1280px;margin:0 auto;gap:24px;padding:24px 28px 40px}
-#nav{position:sticky;top:82px;align-self:start;background:var(--nav);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:var(--shadow)}
-#nav button{display:flex;align-items:center;gap:10px;width:100%;background:none;color:var(--ink);border:0;border-radius:7px;padding:10px 10px;font-weight:500;text-align:left}
-#nav button:hover{background:var(--line2)}
-#nav button i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12.5px;font-weight:700;background:var(--line2);color:var(--mut);border:1px solid var(--line)}
-#nav button span{flex:1}
-#nav button.on{background:var(--acs);color:var(--ac);font-weight:600}
-#nav button.on i{background:var(--ac);color:#fff;border-color:var(--ac)}
-#nav button.done i{background:var(--ok);border-color:var(--ok);color:#fff}
-.bd{font-style:normal;font-size:12px;font-weight:700;color:var(--ac);background:var(--acs);border-radius:10px;padding:0 8px}.bd:empty{display:none}
-main{min-width:0}
-.view{display:none}.view.on{display:block}
-.head{margin-bottom:18px}
-h1{font-size:24px;margin:0 0 4px;font-weight:650}
-h2{font-size:15px;margin:0 0 12px;font-weight:650}
-.lead{color:var(--mut);margin:0;max-width:75ch}
-.mut{color:var(--mut);font-weight:400}.mt{margin-top:22px}.mt8{margin-top:8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
-.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ch h2{margin:0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.two .card{margin:0}
-.row{display:flex;flex-wrap:wrap;gap:14px;align-items:end}.row.between{justify-content:space-between;align-items:center}
-.row label,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mut);font-weight:500}.grow{flex:1;min-width:220px}
-.next{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:18px}
-.note{font-size:13px;color:var(--mut);margin:14px 0 0;max-width:90ch}
-.hint{margin:12px 0 0;padding:9px 12px;border-radius:7px;background:var(--acs);color:var(--ink);font-size:13.5px}.hint:empty{display:none}
-.msg{color:var(--bad);font-size:14px}
-
-/* Поля и кнопки */
-input,select,textarea,button{font:inherit;color:var(--ink)}
-input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px;min-height:36px}
-input:hover,select:hover,textarea:hover{border-color:#b9c4d0}
-input[type=number]{width:110px}
-textarea{width:100%;min-height:120px;font:13px/1.45 Consolas,"Cascadia Mono",monospace;resize:vertical}
-button{background:var(--ac);color:#fff;border:1px solid var(--ac);border-radius:6px;padding:8px 18px;font-weight:600;cursor:pointer;min-height:36px}
-button:hover{background:var(--ac2);border-color:var(--ac2)}
-button.sec{background:var(--card);color:var(--ac);border-color:var(--line)}button.sec:hover{background:var(--acs)}
-button.danger{background:none;color:var(--bad);border-color:transparent;padding:4px 10px;min-height:0;font-weight:500}button.danger:hover{background:var(--bads)}
-:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
-
-/* Загрузка файлов */
-.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.drop{position:relative;display:flex;flex-direction:column;gap:3px;background:var(--card);border:1.5px dashed #b9c4d0;border-radius:10px;padding:18px;cursor:pointer;transition:.15s}
-.drop:hover,.drop.over{border-color:var(--ac);background:var(--acs)}
-.drop .ic{font-size:22px;margin-bottom:4px}.drop b{font-size:15px}.drop small{color:var(--mut)}
-.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.drop .st{margin-top:10px;font-size:13px;color:var(--mut);word-break:break-word}
-.drop.ok{border-style:solid;border-color:var(--ok);background:var(--oks)}.drop.ok .st{color:var(--ok);font-weight:600}
-.drop.err{border-style:solid;border-color:var(--bad);background:var(--bads)}.drop.err .st{color:var(--bad);font-weight:600}
-
-/* Водители */
-.vk{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
-.vk span{background:var(--acs);color:var(--ac);padding:2px 10px;border-radius:10px;font-size:12.5px;font-weight:600}
-.dl{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:8px}
-.dl table{width:100%;border-collapse:collapse;font-size:13.5px}
-.dl td{padding:5px 10px;border-bottom:1px solid var(--line2)}.dl tr:last-child td{border-bottom:0}.dl tr:hover td{background:var(--line2)}
-.dl select{padding:2px 6px;min-height:28px}.dl td:last-child{width:40px;text-align:right}
-.dl button{background:none;color:var(--mut);border:0;padding:2px 8px;min-height:0}.dl button:hover{color:var(--bad);background:var(--bads)}
-
-/* Вахты по дням */
-.duty{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 12px}
-.duty div{display:flex;align-items:center;gap:6px;font-size:13px;padding:4px 8px;border-radius:6px;background:var(--line2)}
-.duty b{min-width:80px;font-weight:600}
-.duty label{display:inline-flex;align-items:center;gap:2px;color:var(--ink);cursor:pointer}.duty input{min-height:0;margin:0}
-
-details summary{cursor:pointer;font-weight:650;font-size:15px}
-
-/* Результат */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}.stats:empty{display:none}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;box-shadow:var(--shadow)}
-.stat span{display:block;font-size:12.5px;color:var(--mut)}.stat b{font-size:24px;font-weight:650}.stat.bad b{color:var(--bad)}
-.day{display:flex;align-items:baseline;gap:10px;font-size:16px;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--ac)}
-.day small{color:var(--mut);font-weight:400;font-size:13.5px}
-.tag{font-size:12px;font-weight:700;padding:1px 9px;border-radius:10px;background:var(--acs);color:var(--ac)}.tag.arr{background:var(--oks);color:var(--ok)}
-.blk{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:8px;padding:10px 14px;margin-bottom:8px;box-shadow:var(--shadow)}
-.blk.has-w{border-left-color:var(--bad)}
-.bh{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.bh .tr{min-width:150px;font-size:15.5px;font-weight:650}
-.bh .cnt{color:var(--mut);min-width:84px;font-size:13.5px}
-.bh select{max-width:280px}
-.bh label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
-.w{font-size:13px;margin-top:6px;color:var(--bad)}.w:empty{display:none}
-.blk details{margin-top:6px}.blk summary{font-size:13px;font-weight:500;color:var(--ac)}
-.blk ol{margin:6px 0 0;padding-left:26px;columns:2;font-size:13px}
-.empty{color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:28px;text-align:center}
-.foot{text-align:center;font-size:12px;color:var(--mut);padding:0 0 24px}
-
-@media(max-width:860px){
-  .app{grid-template-columns:1fr;padding:14px}
-  #nav{position:static;display:flex;overflow-x:auto;padding:6px}#nav button{white-space:nowrap}
-  .two{grid-template-columns:1fr}.blk ol{columns:1}.top{padding:10px 14px}.local{display:none}
+/* ───────── Каркас: боковое меню + рабочая область ───────── */
+#side {
+  position: fixed; top: 0; bottom: 0; left: 0; width: var(--side); z-index: 20;
+  background: var(--sf); border-right: 1px solid var(--bd);
+  display: flex; flex-direction: column; padding: 18px 12px 52px;
 }
-@media print{.top,#nav,.next,#xl,.foot{display:none}.app{display:block;padding:0}}
+.logo { display: flex; align-items: center; gap: 10px; padding: 0 8px 18px; font-weight: 700; font-size: 16px; letter-spacing: .4px; color: var(--tx); white-space: nowrap }
+.logo .mk { width: 32px; height: 32px; border-radius: var(--r); background: var(--ac); color: #fff; display: grid; place-items: center; font-size: 15px; font-weight: 700; letter-spacing: 0 }
+.logo span { color: var(--mu); font-weight: 400 }
+#side nav { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; flex: 1; scrollbar-width: thin }
+.ng { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .8px; color: var(--mu); padding: 16px 10px 6px }
+.ng:first-child { padding-top: 0 }
+#side nav button {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  background: none; border: 0; border-radius: var(--r); padding: 9px 10px;
+  color: var(--tx2); font: inherit; font-size: 14px; font-weight: 400; text-align: left; cursor: pointer;
+  transition: background .15s, color .15s;
+}
+#side nav button svg { color: var(--mu) }
+#side nav button:hover { background: #f1f3f7; color: var(--tx) }
+#side nav button.on { background: var(--ac-s); color: var(--ac); font-weight: 500 }
+#side nav button.on svg { color: var(--ac) }
+#side nav button .ext { margin-left: auto; opacity: .5 }
+#side nav button .nb { margin-left: auto; min-width: 20px; padding: 0 6px; border-radius: var(--r-sm); background: var(--ac); color: #fff; font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums }
+#side nav button .nb.late { background: var(--rd) }
+
+.app { margin-left: var(--side); min-height: 100vh; display: flex; flex-direction: column }
+.top {
+  position: sticky; top: 0; z-index: 10; background: rgba(244, 246, 249, .92); backdrop-filter: blur(8px);
+  display: flex; align-items: center; gap: 16px; padding: 16px 32px; border-bottom: 1px solid var(--bd);
+}
+.ttl { min-width: 0 }
+.ttl h1 { font-size: 20px; font-weight: 500; line-height: 1.25; white-space: nowrap }
+.ttl p { color: var(--mu); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.srch { position: relative; margin-left: auto; flex: 0 1 340px }
+.srch > svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--mu); pointer-events: none }
+.srch input { width: 100%; padding-left: 36px; padding-right: 34px }
+.srch .q-x { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); display: none; border: 0; background: none; padding: 6px; color: var(--mu); cursor: pointer; border-radius: var(--r) }
+.srch .q-x:hover { color: var(--tx); background: var(--bg) }
+.srch input:not(:placeholder-shown) + .q-x { display: inline-flex }
+#stats { display: flex; gap: 8px; flex-shrink: 0 }
+.kp { background: var(--sf); border: 1px solid var(--bd); border-radius: var(--r); padding: 5px 12px; font-size: 12px; color: var(--mu); white-space: nowrap; line-height: 1.35 }
+.kp b { display: block; color: var(--tx); font-size: 15px; font-weight: 500 }
+.kp.w b { color: var(--rd) }
+
+/* строка блоков прилипает под шапкой (высота шапки — --toph, считается в script.js) */
+#tabs { display: none; gap: 6px; padding: 12px 32px; flex-wrap: wrap; position: sticky; top: var(--toph, 0px); z-index: 9;
+  background: rgba(244, 246, 249, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--bd) }
+#tabs.on { display: flex }
+#tabs button, .pill {
+  background: var(--sf); border: 1px solid var(--bd); color: var(--tx2);
+  padding: 6px 14px; border-radius: var(--r-sm); cursor: pointer; font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap;
+  transition: all .15s;
+}
+#tabs button:hover, .pill:hover { border-color: var(--bd2); color: var(--tx) }
+#tabs button.on, .pill.on { background: var(--ac); border-color: var(--ac); color: #fff }
+.pill.on .mu { color: rgba(255, 255, 255, .8) }
+
+main { padding: 24px 32px 64px; width: 100%; max-width: 1600px }
+
+/* ───────── Элементы форм ───────── */
+input, select, textarea, button.b {
+  font: inherit; font-size: 14px; color: var(--tx);
+  background: var(--sf); border: 1px solid var(--bd2); border-radius: var(--r-sm);
+  height: 38px; padding: 0 12px; outline: none;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+textarea { height: auto; padding: 10px 12px; resize: vertical; line-height: 1.5 }
+input::placeholder, textarea::placeholder { color: #9aa3b2 }
+input:focus, select:focus, textarea:focus { border-color: var(--ac); box-shadow: 0 0 0 3px rgba(1, 74, 132, .16) }
+input[type=checkbox] { height: 16px; width: 16px; accent-color: var(--ac); vertical-align: middle; cursor: pointer }
+input[type=date] { min-width: 150px }
+select { padding-right: 30px; cursor: pointer; appearance: none; -webkit-appearance: none;
+  background: var(--sf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7687' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center }
+
+button.b, label.b {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  cursor: pointer; font-weight: 500; white-space: nowrap; background: var(--sf); color: var(--tx2); border-color: var(--bd2);
+}
+label.b { font-size: 14px; height: 38px; padding: 0 14px; border: 1px solid var(--bd2); border-radius: var(--r-sm) }
+button.b:hover, label.b:hover { background: #f3f5f8; color: var(--tx) }
+button.b.p { background: var(--ac); border-color: var(--ac); color: #fff }
+button.b.p:hover { background: var(--ac-h); border-color: var(--ac-h) }
+button.b.d { color: var(--rd); border-color: #efc7c7; background: var(--sf) }
+button.b.d:hover { background: var(--rd-s) }
+button.b.g { border-color: transparent; background: transparent }
+button.b.g:hover { background: #eef1f5 }
+button.b.s { height: 30px; padding: 0 10px; font-size: 13px }
+button.b.ic { width: 34px; padding: 0 }
+button.b.s.ic { width: 30px }
+button.b:disabled { opacity: .5; cursor: default }
+input[type=file].hid { display: none }
+
+/* поле с подписью */
+.fld { display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 1 1 160px }
+.fld > span { font-size: 12px; font-weight: 500; color: var(--mu) }
+.fld input, .fld select { width: 100% }
+.fld.sm { flex: 0 0 auto; min-width: 110px }
+.bar:has(.fld) { align-items: flex-end }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px }
+@media (max-width: 640px) { .grid2, .grid3 { grid-template-columns: 1fr } }
+
+/* ───────── Раскладка ───────── */
+.bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 18px }
+.bar .sp { flex: 1 }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 10px 0 }
+.row.end { align-items: flex-end }
+h3 { margin: 28px 0 12px; font-size: 13px; font-weight: 500; color: var(--mu); text-transform: uppercase; letter-spacing: .6px; display: flex; align-items: center; gap: 8px }
+main > h3:first-child, .floor-column h3, .cols h3 { margin-top: 0 }
+h3 .cnt { background: #e7ebf1; color: var(--tx2); border-radius: var(--r-sm); padding: 1px 9px; font-size: 12px; letter-spacing: 0 }
+.mu { color: var(--mu); font-size: 13px }
+.w { color: var(--yl) }
+.big { font-size: 17px; font-weight: 500 }
+.hint { color: var(--mu); font-size: 13px; margin: -6px 0 14px }
+
+.card {
+  background: var(--cd); border: 1px solid var(--bd); border-radius: var(--r);
+  padding: 20px; margin: 0 0 16px; box-shadow: var(--sh1);
+}
+.card.tight { padding: 14px 16px; margin: 8px 0 }
+.card > h4, .sec-t { font-size: 15px; font-weight: 500; margin-bottom: 4px; display: flex; align-items: center; gap: 8px }
+.card > h4 + .mu { margin-bottom: 14px }
+.card.acc { border-left: 3px solid var(--ac) }
+.card.warn { border-left: 3px solid var(--yl) }
+.cards2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 16px; align-items: start }
+.cards2 > .card { margin: 0 }
+.cards2 { margin-bottom: 8px }
+.card.tight + h3, .card + h3 { margin-top: 24px }
+.empty { padding: 56px 20px; text-align: center; color: var(--mu) }
+.empty > svg.i { width: 36px; height: 36px; color: #b9c1cd; margin-bottom: 10px }
+
+/* KPI-плитки */
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; margin-bottom: 24px }
+.kpi { background: var(--sf); border: 1px solid var(--bd); border-radius: var(--r); padding: 16px 18px; box-shadow: var(--sh1) }
+.kpi .l { font-size: 13px; color: var(--mu) }
+.kpi .v { font-size: 26px; font-weight: 500; line-height: 1.3; margin-top: 4px }
+.kpi .s { font-size: 12px; color: var(--mu) }
+.kpi.g .v { color: var(--gr) } .kpi.r .v { color: var(--rd) } .kpi.y .v { color: var(--yl) } .kpi.a .v { color: var(--ac) }
+
+/* полоса загрузки */
+.meter { height: 6px; border-radius: var(--r-sm); background: #e9edf2; overflow: hidden; margin: 10px 0 6px }
+.meter i { display: block; height: 100%; background: var(--ac); border-radius: var(--r-sm) }
+.meter.h i { background: var(--yl) } .meter.f i { background: var(--rd) }
+
+
+/* ───────── Бейджи ───────── */
+.c { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; padding: 1px 8px; border-radius: var(--r-sm); white-space: nowrap; line-height: 1.5; border: 1px solid var(--bd2); background: transparent; color: var(--tx2) }
+/* сдержанные плашки: тонкая цветная рамка, почти без заливки */
+.c.g { border-color: #b9e0cb; background: #f7fcf9; color: #157347 }
+.c.y { border-color: #ecd3a4; background: #fffcf5; color: #8a5a00 }
+.c.r { border-color: #efc0c0; background: #fffafa; color: #b03232 }
+.c.n { border-color: var(--bd2); background: transparent; color: var(--mu) }
+.c.a { border-color: var(--ac-b); background: #f8fbfe; color: var(--ac) }
+.sh { display: inline-grid; place-items: center; min-width: 22px; height: 20px; font-size: 11px; font-weight: 700; padding: 0 5px; border-radius: var(--r); background: var(--ac-s); color: var(--ac) }
+.sh.B { background: var(--vi-s); color: var(--vi) }
+/* смена на карточке комнаты: Д — день, Н — ночь */
+.wkb { display: inline-grid; place-items: center; min-width: 18px; height: 18px; font-size: 10.5px; font-weight: 700; padding: 0 4px; margin-left: 6px; border-radius: var(--r); vertical-align: 1px }
+.wkb.D { background: var(--yl-s); color: var(--yl) }
+.wkb.N { background: var(--tx); color: var(--cd) }
+
+
+/* ───────── Таблицы ───────── */
+.tw { background: var(--sf); border: 1px solid var(--bd); border-radius: var(--r); overflow: auto; box-shadow: var(--sh1) }
+table { width: 100%; border-collapse: collapse; font-size: 14px }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid #edf0f4; vertical-align: middle }
+th { color: var(--mu); font-size: 12px; font-weight: 500; background: #f8f9fb; white-space: nowrap; position: sticky; top: 0; z-index: 1 }
+tr:last-child td { border-bottom: 0 }
+tr.k { cursor: pointer }
+tr.k:hover td, td.k:hover { background: #f6f8fb }
+td.k { cursor: pointer }
+td .sub { color: var(--mu); font-size: 12px }
+td.num, th.num { text-align: right }
+td.act { text-align: right; white-space: nowrap }
+td.act .b + .b { margin-left: 4px }
+.more { padding: 12px 14px; color: var(--mu); font-size: 13px; border-top: 1px solid #edf0f4 }
+
+/* Сводная матрица */
+.matrix-table th, .matrix-table td { text-align: center; border-right: 1px solid #edf0f4; padding: 10px 12px }
+.matrix-table .sticky-col { position: sticky; left: 0; background: var(--sf); text-align: left; font-weight: 500; z-index: 2; min-width: 200px }
+.matrix-table th.sticky-col { background: #f8f9fb; z-index: 3 }
+.matrix-table th.tot, .matrix-table td.tot { background: var(--ac-s); color: var(--ac); font-weight: 500 }
+.cell-zero { color: #c6cdd8 }
+
+
+
+/* Тост */
+
+/* ───────── Адаптив ───────── */
+@media (max-width: 1280px) { #stats .kp:nth-child(n+3) { display: none } }
+@media (max-width: 900px) {
+  #side { position: sticky; width: auto; bottom: auto; flex-direction: row; align-items: center; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--bd) }
+  .logo { padding: 0 8px 0 0 }
+  .logo .tx { display: none }
+  #side nav { flex-direction: row; overflow-x: auto }
+  .ng { display: none }
+  #side nav button { width: auto; white-space: nowrap; padding: 8px 10px }
+  .app { margin-left: 0 }
+  .top { position: static; flex-wrap: wrap; padding: 14px 16px }
+  .srch { flex: 1 1 100% ; order: 3 }
+  #stats { display: none }
+  main { padding: 16px }
+  #tabs { padding: 10px 16px }
+  #md, .pkb { padding: 18px }
+}
+
+
+/* ───────── Фирменное тёмное меню (цвета логотипа EUSS) ───────── */
+#side { background: linear-gradient(180deg, var(--nv) 0%, #071a33 100%); border-right: 0 }
+#side .logo { color: #fff; padding: 2px 8px 18px; margin: 0 0 12px; border-bottom: 1px solid rgba(255, 255, 255, .08) }
+#side .logo .mk { background: var(--ac2); border-radius: var(--r) }
+#side .logo span { color: #7fa7cf }
+#side .ng { color: rgba(201, 216, 234, .45) }
+#side nav button { color: #c9d8ea }
+#side nav button svg { color: #7fa7cf }
+#side nav button:hover { background: rgba(255, 255, 255, .06); color: #fff }
+#side nav button:hover svg { color: #fff }
+#side nav button.on { background: rgba(7, 148, 199, .18); color: #fff; font-weight: 500; box-shadow: inset 3px 0 0 #38bdf8 }
+#side nav button.on svg { color: #38bdf8 }
+#side nav { scrollbar-color: rgba(255, 255, 255, .15) transparent }
+@media (max-width: 900px) {
+  #side .logo { padding: 0 8px 0 0; margin: 0; border: 0 }
+  #side nav button.on { box-shadow: inset 0 -3px 0 #38bdf8 }
+}
+
+/* ───────── Тёмная тема (переключатель в шапке, запоминается в браузере) ─────────
+   Те же переменные, свои значения: фон и карточки тёмно-синие, текст светлый, акцент светлее — для контраста. */
+html[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #0e131a; --bg2: #19202a; --sf: #151b23; --cd: #151b23; --bd: #262f3b; --bd2: #36414f;
+  --tx: #e4e8ee; --tx2: #c2c9d3; --mu: #8b95a4;
+  --ac: #2f7fd0; --ac-h: #4a92dc; --ac-s: rgba(74, 146, 220, .16); --ac-b: #2c5d8c;
+  --gr: #3cbf7c; --gr-s: rgba(60, 191, 124, .14); --yl: #e3a33b; --yl-s: rgba(227, 163, 59, .14);
+  --rd: #ef6a6a; --rd-s: rgba(239, 106, 106, .14); --vi: #a58bf0; --vi-s: rgba(165, 139, 240, .14);
+  --sh1: 0 1px 1px rgba(0, 0, 0, .3); --sh2: 0 2px 8px rgba(0, 0, 0, .35); --sh3: 0 20px 40px rgba(0, 0, 0, .55);
+  --nv: #0a0f16;
+}
+html[data-theme=dark] #side nav button:hover, html[data-theme=dark] button.b:hover, html[data-theme=dark] label.b:hover, html[data-theme=dark] a.b:hover,
+html[data-theme=dark] button.b.g:hover, html[data-theme=dark] tr.k:hover td, html[data-theme=dark] td.k:hover,
+html[data-theme=dark] .matrix-table tr.k:hover td.sticky-col { background: rgba(255, 255, 255, .05) }
+html[data-theme=dark] th, html[data-theme=dark] .matrix-table th.sticky-col { background: #1a212b }
+html[data-theme=dark] th, html[data-theme=dark] td, html[data-theme=dark] .more, html[data-theme=dark] .matrix-table th, html[data-theme=dark] .matrix-table td,
+html[data-theme=dark] .res .ctl, html[data-theme=dark] .lst .it, html[data-theme=dark] .hist div, html[data-theme=dark] .bed { border-color: var(--bd) }
+html[data-theme=dark] .mtabs button small, html[data-theme=dark] .lst .it.mine, html[data-theme=dark] .bd-p td { background: #1a212b }
+html[data-theme=dark] .top, html[data-theme=dark] #tabs { background: rgba(14, 19, 26, .92) }
+html[data-theme=dark] button.b.d { border-color: #6e3333 }
+html[data-theme=dark] h3 .cnt, html[data-theme=dark] .meter { background: #232c38 }
+html[data-theme=dark] .dup:hover { background: rgba(239, 106, 106, .2) }
+html[data-theme=dark] input::placeholder, html[data-theme=dark] textarea::placeholder { color: #5f6a79 }
+html[data-theme=dark] input:focus, html[data-theme=dark] select:focus, html[data-theme=dark] textarea:focus { box-shadow: 0 0 0 3px rgba(74, 146, 220, .25) }
+html[data-theme=dark] .c.g { border-color: #275c42; background: rgba(60, 191, 124, .08); color: #6fd6a0 }
+html[data-theme=dark] .c.y { border-color: #6b5222; background: rgba(227, 163, 59, .08); color: #ecbd6a }
+html[data-theme=dark] .c.r { border-color: #6e3333; background: rgba(239, 106, 106, .08); color: #f29191 }
+html[data-theme=dark] .c.a { background: rgba(74, 146, 220, .08); color: #8dbdf0 }
+html[data-theme=dark] .stars svg, html[data-theme=dark] .stars.ed svg:hover ~ svg { fill: #3a4452 }
+html[data-theme=dark] .stars i, html[data-theme=dark] .stars.ed i:hover ~ i { color: #3a4452 }
+html[data-theme=dark] body.ro #md input, html[data-theme=dark] body.ro #md select:not(.ro-ok), html[data-theme=dark] body.ro .ctl input,
+html[data-theme=dark] body.ro td input[type=date] { background: #1a212b }
+html[data-theme=dark] .rc.ns { background: repeating-linear-gradient(135deg, var(--sf) 0 10px, #1a212b 10px 20px) }
+html[data-theme=dark] #toast { background: #e4e8ee; color: #0e131a }
+html[data-theme=dark] .tip-b { background: #2a3442 }
+html[data-theme=dark] img:not(.keep) { filter: brightness(.92) }
+/* кнопка-переключатель темы */
+.theme-b svg.i { width: 17px; height: 17px }
+
+/* ───────── Планировщик: элементы только этой программы (на переменных ADR Turan) ───────── */
+.view { display: none } .view.on { display: block }
+[hidden] { display: none !important }
+.mf { display: flex; gap: 10px; justify-content: flex-end; margin-top: 22px; flex-wrap: wrap }   /* как в окнах ADR Turan */
+#res > h3:first-child { margin-top: 0 }
+.side-ft { margin-top: auto; padding: 14px 10px 0; font-size: 12px; color: rgba(201, 216, 234, .45); border-top: 1px solid rgba(255, 255, 255, .08) }
+#side { padding-bottom: 18px }
+#side nav { flex: 0 1 auto }
+.top .theme-b { flex-shrink: 0 }
+.top #xl { flex-shrink: 0 }
+.top .ttl { margin-right: auto }
+
+/* загрузка файлов */
+.drops { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px }
+.drop { position: relative; display: flex; flex-direction: column; gap: 4px; background: var(--cd); border: 1px dashed var(--bd2); border-radius: var(--r); padding: 20px; cursor: pointer; box-shadow: var(--sh1); transition: border-color .15s, background .15s }
+.drop > svg.i { width: 24px; height: 24px; color: var(--ac); margin-bottom: 6px }
+.drop b { font-size: 15px }
+.drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; height: 100% }
+.drop .st { margin-top: 10px; font-size: 13px; color: var(--mu); overflow-wrap: anywhere }
+.drop:hover, .drop.over { border-color: var(--ac); background: var(--ac-s) }
+.drop.ok { border-style: solid; border-color: var(--gr); border-left: 3px solid var(--gr) }
+.drop.ok .st { color: var(--gr); font-weight: 500 }
+.drop.err { border-style: solid; border-color: var(--rd); border-left: 3px solid var(--rd) }
+.drop.err .st { color: var(--rd); font-weight: 500 }
+
+/* водители */
+.vk { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px }
+.dl { max-height: 460px }
+.dl td { padding: 7px 14px }
+.dl select { height: 30px; font-size: 13px }
+.dl td:last-child { width: 44px; text-align: right }
+
+/* параметры */
+.note { margin-top: 14px; padding: 10px 14px; background: var(--ac-s); border-left: 3px solid var(--ac); font-size: 13px; color: var(--tx2) }
+.note:empty { display: none }
+.duty { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px }
+.duty div { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--bd); border-radius: var(--r); font-size: 13px }
+.duty b { min-width: 82px }
+.duty label { display: inline-flex; align-items: center; gap: 3px; cursor: pointer }
+details > summary { cursor: pointer; font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 8px }
+.mf .err { color: var(--rd); font-size: 13px; margin-right: auto }
+
+/* результат: рейс — карточка с цветной полосой слева, как карточка комнаты */
+.trip { position: relative; background: var(--cd); border: 1px solid var(--bd); border-radius: var(--r); padding: 12px 16px 10px 20px; margin-bottom: 10px; box-shadow: var(--sh1) }
+.trip::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; background: var(--gr) }
+.trip.has-w::before { background: var(--rd) }
+.trip .hd { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+.trip .nm { min-width: 170px; font-size: 15px; font-weight: 500 }
+.trip .hd select { width: 250px; height: 34px; font-size: 13px }
+.trip .hd input[type=time] { height: 34px; font-size: 13px }
+.trip .hd .tm { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--mu) }
+.trip .wr { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px }
+.trip .wr:empty { display: none }
+.trip details { margin-top: 6px }
+.trip summary { font-size: 13px; font-weight: 500; color: var(--ac) }
+.trip ol { margin: 8px 0 2px; padding-left: 26px; columns: 2; font-size: 13px }
+.trip ol .mu { font-size: 12px }
+@media (max-width: 900px) { .trip ol { columns: 1 } .trip .hd select { width: 100% } .side-ft { display: none } }
+@media print { #side, .top .b, .mf { display: none } .app { margin-left: 0 } }

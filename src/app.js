@@ -27,21 +27,40 @@ let B = []; // рейсы
 const W = [1, 2, 3, 4];
 const PARAMS = ['off', 'stg', 'gap', 'mx', 'camps', 'wst', 'wen', 'disp'];
 
-/* ---------- Навигация ---------- */
+/* ---------- Навигация: раздел, заголовок и подзаголовок в шапке ---------- */
 function go(v) {
-  document.querySelectorAll('.view').forEach(e => e.classList.toggle('on', e.dataset.v === v));
-  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  document.querySelectorAll('.view').forEach(e => {
+    const on = e.dataset.v === v; e.classList.toggle('on', on);
+    if (on) { $('#ptitle').textContent = e.dataset.t; $('#psub').textContent = e.dataset.s; }
+  });
+  document.querySelectorAll('#side nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  $('#xl').hidden = v !== 'res' || !B.length;
+  $('#stats').hidden = v !== 'res';
   window.scrollTo(0, 0);
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('#nav button, [data-go]');
+  const b = e.target.closest('#side nav button, [data-go]');
   if (b) go(b.dataset.v || b.dataset.go);
 });
 
-/* ---------- Тема ---------- */
-function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem('pl-theme', t); } catch (e) {} }
-setTheme((() => { try { return localStorage.getItem('pl-theme'); } catch (e) { return null; } })() || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-$('#theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+/* ---------- Всплывающее сообщение (как в ADR Turan) ---------- */
+function toast(t) { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => e.style.display = 'none', 3200); }
+
+/* ---------- Тема: светлая по умолчанию, тёмная по кнопке; выбор запоминается ---------- */
+const ICO = {
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  alert: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>',
+  x: '<path d="M18 6L6 18M6 6l12 12"/>',
+};
+const ico = (n, cls) => `<svg class="i${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICO[n] || ''}</svg>`;
+function setTheme(t) {
+  if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  try { if (t) localStorage.setItem('pl-theme', t); else localStorage.removeItem('pl-theme'); } catch (e) {}
+  $('#theme').innerHTML = ico(t === 'dark' ? 'sun' : 'moon'); $('#theme').title = t === 'dark' ? 'Светлая тема' : 'Тёмная тема';
+}
+setTheme((() => { try { return localStorage.getItem('pl-theme') || ''; } catch (e) { return ''; } })());
+$('#theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? '' : 'dark');
 
 /* ---------- Чтение файлов ---------- */
 const rd = f => new Promise((ok, er) => { const r = new FileReader(); r.onload = e => { try { ok(XLSX.read(e.target.result, { type: 'array' })); } catch (x) { er(x); } }; r.onerror = er; r.readAsArrayBuffer(f); });
@@ -132,7 +151,7 @@ function fillDisp() {
   $('#displ').innerHTML = S.disp.map(d => `<option value="${esc(d)}">`).join('');
   if (!$('#disp').value && S.disp.length) $('#disp').value = S.disp[0];
 }
-function fleetCount() { const n = $('#fleet').value.split('\n').filter(l => l.split('|')[0].trim()).length; $('#fcnt').textContent = n ? `(${n})` : ''; }
+function fleetCount() { const n = $('#fleet').value.split('\n').filter(l => l.split('|')[0].trim()).length; $('#fcnt').textContent = n || '0'; }
 
 /* ---------- Сохранение ---------- */
 function save() {
@@ -164,19 +183,19 @@ function addD(name, w) {
 }
 function drvRender() {
   S.drv.sort((a, b) => (a.w || '9').localeCompare(b.w || '9') || a.name.localeCompare(b.name));
-  $('#vk').innerHTML = [...W, ''].map(w => { const n = S.drv.filter(d => d.w == w).length; return n ? `<span>${w ? 'Вахта ' + w : 'Без вахты'}: ${n}</span>` : ''; }).join('') || '<span>список пуст</span>';
+  $('#vk').innerHTML = [...W, ''].map(w => { const n = S.drv.filter(d => d.w == w).length; return n ? `<span class="c a">${w ? 'Вахта ' + w : 'Без вахты'}: ${n}</span>` : ''; }).join('') || '<span class="c n">список пуст</span>';
   $('#b-drv').textContent = S.drv.length || '';
-  $('#dt').innerHTML = S.drv.map((d, i) => `<tr><td>${esc(d.name)}</td><td><select data-i="${i}" aria-label="Вахта">${wopt(d.w)}</select></td><td><button data-x="${i}" title="Удалить" type="button">✕</button></td></tr>`).join('');
+  $('#dt').innerHTML = S.drv.map((d, i) => `<tr><td>${esc(d.name)}</td><td><select data-i="${i}" aria-label="Вахта">${wopt(d.w)}</select></td><td><button class="b g s ic" data-x="${i}" title="Удалить" type="button">${ico('x', 'sm')}</button></td></tr>`).join('');
   save();
 }
 $('#dt').onchange = e => { const i = e.target.dataset.i; if (i != null) { S.drv[i].w = e.target.value; drvRender(); } };
-$('#dt').onclick = e => { const i = e.target.dataset.x; if (i != null) { S.drv.splice(i, 1); drvRender(); } };
+$('#dt').onclick = e => { const i = e.target.closest('[data-x]')?.dataset.x; if (i != null) { S.drv.splice(i, 1); drvRender(); } };
 $('#da').onclick = () => { addD($('#dn').value, $('#dw').value); $('#dn').value = ''; drvRender(); $('#dn').focus(); };
 $('#dn').onkeydown = e => { if (e.key === 'Enter') $('#da').click(); };
 $('#dba').onclick = () => {
   let n = 0;
   $('#db').value.split('\n').forEach(l => { const p = l.split(/[;\t]/), w = (p[1] || '').trim(); n += addD(p[0], /^[1-4]$/.test(w) ? w : $('#dbw').value); });
-  $('#db').value = ''; drvRender(); $('#dmsg').textContent = 'Добавлено водителей: ' + n;
+  $('#db').value = ''; drvRender(); toast('Добавлено водителей: ' + n);
 };
 $('#dcl').onclick = () => { if (S.drv.length && confirm('Удалить всех водителей из списка?')) { S.drv = []; drvRender(); } };
 
@@ -192,15 +211,14 @@ function renderDuty() {
     : `Берутся: ${fmtD(f)} — с ${ws} до 23:59, ${fmtD(t)} — с 00:00 до ${we}` + (t > nextDay(f) ? ', даты между ними — целиком.' : '.');
   const ds = []; for (let d = f; d <= t; d = nextDay(d)) ds.push(d);
   $('#dutyc').hidden = false;
-  el.innerHTML = '<p class="mut" style="grid-column:1/-1;margin:0 0 4px">Отметьте вахты, которые на смене в каждый день. Водители без вахты доступны всегда.</p>' +
-    ds.map(d => `<div><b>${fmtD(d)}</b>${W.map(w => `<label><input type="checkbox" data-d="${d}" data-w="${w}"${(S.duty[d] || W).includes(w) ? ' checked' : ''}>${w}</label>`).join('')}</div>`).join('');
+  el.innerHTML = ds.map(d => `<div><b>${fmtD(d)}</b>${W.map(w => `<label><input type="checkbox" data-d="${d}" data-w="${w}"${(S.duty[d] || W).includes(w) ? ' checked' : ''}>${w}</label>`).join('')}</div>`).join('');
 }
 $('#duty').onchange = e => { const x = e.target, d = x.dataset.d; if (!d) return; const s = new Set(S.duty[d] || W); x.checked ? s.add(+x.dataset.w) : s.delete(+x.dataset.w); S.duty[d] = [...s].sort(); };
 ['#from', '#to', '#wst', '#wen'].forEach(s => $(s).addEventListener('change', renderDuty));
 PARAMS.forEach(k => $('#' + k).addEventListener('change', save));
 $('#fleet').addEventListener('change', () => { fleetCount(); save(); });
 
-restore(); fillDisp(); drvRender(); fleetCount();
+restore(); fillDisp(); drvRender(); fleetCount(); go('files');
 
 /* ---------- Загрузка ---------- */
 async function load(input, fn) {
@@ -234,10 +252,9 @@ document.querySelectorAll('.drop').forEach(d => {
 /* ---------- Распределение ---------- */
 function run() {
   const f = $('#from').value, t = $('#to').value, off = +$('#off').value || 0, gap = +$('#gap').value || 180, mx = +$('#mx').value || 2;
-  const msg = $('#msg'); msg.textContent = '';
-  if (!S.cal && !S.vaf) return msg.textContent = 'Сначала загрузите Travel Calendar и/или VAF.';
-  if (!f || !t) return msg.textContent = 'Укажите даты.';
-  if (t < f) return msg.textContent = 'Дата «по» раньше даты «с».';
+  if (!S.cal && !S.vaf) return toast('Сначала загрузите Travel Calendar и/или VAF.');
+  if (!f || !t) return toast('Укажите даты.');
+  if (t < f) return toast('Дата «по» раньше даты «с».');
   S.fleet = $('#fleet').value.split('\n').map(l => l.split('|').map(s => s.trim())).filter(a => a[0]).map(a => ({ code: a[0], model: a[1] || '', cap: +a[2] || 14 }));
   const ws0 = tmin($('#wst').value) ?? 1020, we0 = tmin($('#wen').value) ?? 720;
 
@@ -298,8 +315,7 @@ function run() {
       if (d) { (db[d] = db[d] || []).push([g.start, g.start + gap]); dc[d + g.date] = (dc[d + g.date] || 0) + 1; dn[d] = (dn[d] || 0) + 1; }
     }
   }
-  $('#xl').hidden = !B.length; $('#b-res').textContent = B.length || '';
-  document.querySelector('#nav [data-v="set"]').classList.add('done');
+  $('#b-res').textContent = B.length || '';
   render(); go('res');
 }
 $('#go').onclick = run;
@@ -308,28 +324,28 @@ $('#go').onclick = run;
 function stats() {
   if (!B.length) { $('#stats').innerHTML = ''; return; }
   const sum = dir => B.filter(b => b.dir === dir).reduce((s, b) => s + b.pax.length, 0);
-  const nw = document.querySelectorAll('.blk.has-w').length;
-  $('#stats').innerHTML = [['Отправление, чел.', sum('dep')], ['Прибытие, чел.', sum('arr')], ['Рейсов', B.length], ['С замечаниями', nw, nw ? 'bad' : '']]
-    .map(([l, v, c]) => `<div class="stat ${c || ''}"><span>${l}</span><b>${v}</b></div>`).join('');
+  const nw = document.querySelectorAll('.trip.has-w').length;
+  $('#stats').innerHTML = [['Отправление', sum('dep') + ' чел.'], ['Прибытие', sum('arr') + ' чел.'], ['Рейсов', B.length], ['С замечаниями', nw, nw ? 'w' : '']]
+    .map(([l, v, c]) => `<div class="kp ${c || ''}">${l}<b>${v}</b></div>`).join('');
 }
 
 function render() {
   const el = $('#res');
-  if (!B.length) { el.innerHTML = '<p class="empty">На выбранные даты данных нет.</p>'; stats(); return; }
+  if (!B.length) { el.innerHTML = '<div class="empty">На выбранные даты данных нет.</div>'; stats(); return; }
   const vo = '<option value="">— ТС —</option>' + S.fleet.map(v => `<option value="${esc(v.code)}">${esc(v.code)}${v.model ? ' ' + esc(v.model) : ''} · ${v.cap}</option>`).join('');
   const dO = '<option value="">— водитель —</option>' + S.drv.map(d => `<option value="${esc(d.name)}">${esc(d.name)}${d.w ? ' · вахта ' + d.w : ''}</option>`).join('');
   let h = '';
   for (const d of [...new Set(B.map(b => b.date))].sort()) for (const dir of ['dep', 'arr']) {
     const ix = B.map((b, i) => i).filter(i => B[i].date === d && B[i].dir === dir).sort((a, b) => B[a].start - B[b].start);
     if (!ix.length) continue;
-    h += `<h3 class="day">${fmtD(d)} <span class="tag ${dir}">${dir === 'dep' ? 'Отправление' : 'Прибытие'}</span><small>${ix.reduce((s, i) => s + B[i].pax.length, 0)} чел. · ${ix.length} рейс.</small></h3>`;
+    h += `<h3>${fmtD(d)} · ${dir === 'dep' ? 'Отправление' : 'Прибытие'} <span class="cnt">${ix.reduce((s, i) => s + B[i].pax.length, 0)} чел.</span><span class="cnt">${ix.length} рейс.</span></h3>`;
     for (const i of ix) {
       const b = B[i];
       const title = b.loc ? esc(b.shift) : b.tr === 'ВНЕ ГРАФИКА' ? 'VAF без поезда' + (b.t ? ' ' + hhmm(b.t) : '') : 'Поезд ' + esc(b.tr) + ' · ' + hhmm(b.t);
-      h += `<div class="blk" data-i="${i}"><div class="bh"><span class="tr">${title}</span><span class="cnt" id="c${i}"></span>` +
+      h += `<div class="trip" data-i="${i}"><div class="hd"><span class="nm">${title}</span><span class="c n" id="c${i}"></span>` +
         `<select class="v" aria-label="Транспорт">${vo}</select><select class="dr" aria-label="Водитель">${dO}</select>` +
-        (dir === 'dep' ? `<label>выезд${b.start < D0(b.date) ? ' (накануне)' : ''}<input type="time" class="t1" value="${hhmm(b.start)}"></label>` : '') +
-        `</div><div class="w" id="w${i}"></div><details><summary>Пассажиры (${b.pax.length})</summary><ol>${b.pax.map(p => `<li>${esc(p.name)} <span class="mut">${esc(p.id)} ${esc(p.to)}</span></li>`).join('')}</ol></details></div>`;
+        (dir === 'dep' ? `<label class="tm">выезд${b.start < D0(b.date) ? ' (накануне)' : ''}<input type="time" class="t1" value="${hhmm(b.start)}"></label>` : '') +
+        `</div><div class="wr" id="w${i}"></div><details><summary>Пассажиры (${b.pax.length})</summary><ol>${b.pax.map(p => `<li>${esc(p.name)} <span class="mut">${esc(p.id)} ${esc(p.to)}</span></li>`).join('')}</ol></details></div>`;
     }
   }
   el.innerHTML = h;
@@ -354,14 +370,14 @@ function warn() {
     });
     if (dm[b.drv] && !onDuty(dm[b.drv], b.date)) w.push('вахта ' + dm[b.drv].w + ' в этот день не на смене');
     $('#c' + i).textContent = `${b.pax.length}${c ? ' / ' + c : ''} чел.`;
-    $('#w' + i).textContent = w.length ? '⚠ ' + w.join(' · ') : '';
-    $('#w' + i).closest('.blk').classList.toggle('has-w', !!w.length);
+    $('#w' + i).innerHTML = w.map(x => `<span class="c r">${ico('alert', 'sm')}${esc(x)}</span>`).join('');
+    $('#w' + i).closest('.trip').classList.toggle('has-w', !!w.length);
   });
   stats();
 }
 
 $('#res').addEventListener('change', e => {
-  const k = e.target.closest('.blk'); if (!k) return;
+  const k = e.target.closest('.trip'); if (!k) return;
   const b = B[+k.dataset.i], x = e.target;
   if (x.matches('.v')) b.veh = x.value;
   else if (x.matches('.dr')) b.drv = x.value;
